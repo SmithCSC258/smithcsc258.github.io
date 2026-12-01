@@ -12,6 +12,8 @@ For the midterm project, each student will improve a computational biology artic
 
 [Read the ISCB Student Wikipedia competition announcement](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Molecular_Biology/Computational_Biology/16th_ISCB_Student_Wikipedia_competition_announcement).
 
+[View the midterm grading rubric]({{ '/midterm/rubric/' | relative_url }}).
+
 ## Milestones
 
 | Due date | Milestone |
