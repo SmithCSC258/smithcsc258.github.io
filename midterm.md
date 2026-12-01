@@ -105,4 +105,6 @@ The groups below highlight possible kinds of work. The labels summarize Wikipedi
 
 ## Example
 
+[An educator framework for organizing Wikipedia editathons for computational biology](https://pmc.ncbi.nlm.nih.gov/articles/PMC12261409/)
+
 [View an example revision to the National Center for Biotechnology Information article](https://en.wikipedia.org/w/index.php?title=National_Center_for_Biotechnology_Information&diff=1352527190&oldid=1349178304)
