@@ -27,3 +27,5 @@ Build and improve a k-mer counter using tools developed in class, then use k-mer
 | **Wednesday, December 9** | Can k-mer counts help us study genetic diversity in dogs? | Shared experimental design and assigned analyses |
 | **Friday, December 11** | What do our results tell us about village and breed dogs? | Group results and preliminary class-wide interpretation |
 | **Sunday, December 20 at midnight (end of day, Eastern Time)** | What did we learn, computationally and biologically? | Final report |
+
+**Hard deadline:** Tuesday, December 22, at 3 p.m. Eastern Time.

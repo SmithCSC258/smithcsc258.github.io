@@ -48,3 +48,4 @@ Wednesday, September 23 is Mountain Day; no class will meet. Topics have shifted
 | **26** | Fri 12/11 | **[Final Project: Village and Breed Dog Results]({{ '/sessions/26/' | relative_url }})** | Group results and preliminary class-wide interpretation. |
 |  | Tue 12/15, midnight ET (end of day) | **Midterm deadline** | [Final Wikipedia article and reflection]({{ '/midterm/' | relative_url }}) due |
 |  | Sun 12/20, midnight ET (end of day) | **Final project deadline** | [Final report]({{ '/final-project/' | relative_url }}) due |
+|  | Tue 12/22, 3 p.m. ET | **Final project hard deadline** | [Final report]({{ '/final-project/' | relative_url }}) |
