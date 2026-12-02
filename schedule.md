@@ -42,8 +42,8 @@ Wednesday, September 23 is Mountain Day; no class will meet. Topics have shifted
 |  | Fri 11/20, midnight ET | **Assignment deadline** | [PSet-5]({{ '/pset-5/' | relative_url }}) due at the end of Friday |
 |  | Wed 11/25 & Fri 11/27 | **Thanksgiving recess — no class** |  |
 |  | Tue 12/1 | **Midterm deadline** | [Peer review]({{ "/peer-reviewer/" | relative_url }}) due |
-| **23** | Wed 12/2 | **[Final Project I: Data Representations]({{ '/sessions/23/' | relative_url }})** | Final project: minimum viable implementation |
-| **24** | Fri 12/4 | **[Final Project II: Real-World Data]({{ '/sessions/24/' | relative_url }})** | Final project: testing and validation |
+| **23** | Wed 12/2 | **[Final Project: k-mer Counting Pipeline]({{ '/sessions/23/' | relative_url }})** | Map the pipeline and identify functions to reuse, modify, or develop |
+| **24** | Fri 12/4 | **[Final Project: Prototype Testing]({{ '/sessions/24/' | relative_url }})** | Working k-mer counting prototype due for in-class testing |
 | **25** | Wed 12/9 | **[Final Project: Initial Submission]({{ '/sessions/25/' | relative_url }})** | Final project: first complete version |
 | **26** | Fri 12/11 | **[Final Project: Benchmarking and Code Review]({{ '/sessions/26/' | relative_url }})** | Final project: Jellyfish comparison, benchmarking, and formal team code review 3 |
 |  | Tue 12/15 | **No class meeting** | Final project: iteration plan |
