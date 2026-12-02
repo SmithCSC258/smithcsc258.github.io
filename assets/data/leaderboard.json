@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "sample_data": true,
+  "ranking": "sum of per-case median wall seconds; lower is better",
+  "submission_policy": "latest run per participant within each comparison group",
+  "groups": [
+    {
+      "comparison_id": "sample-comparison-a",
+      "suite_id": "sample-suite-100000",
+      "host": {
+        "machine_id": "Sample machine A",
+        "platform": "Sample Linux",
+        "machine": "x86_64",
+        "python": "3.12 (sample)",
+        "cpu_count": 4
+      },
+      "config": {
+        "repeats": 3,
+        "seed": 258,
+        "cases": [
+          {
+            "name": "empty",
+            "k": 1,
+            "length": 0
+          },
+          {
+            "name": "short",
+            "k": 1,
+            "length": 1
+          },
+          {
+            "name": "k_one",
+            "k": 1,
+            "length": 8
+          },
+          {
+            "name": "k_equals_length",
+            "k": 1,
+            "length": 9
+          },
+          {
+            "name": "overlap",
+            "k": 1,
+            "length": 12
+          },
+          {
+            "name": "final_window",
+            "k": 1,
+            "length": 12
+          },
+          {
+            "name": "single_base",
+            "k": 1,
+            "length": 8
+          },
+          {
+            "name": "mixed_bases",
+            "k": 1,
+            "length": 16
+          },
+          {
+            "name": "random",
+            "k": 9,
+            "length": 100000
+          },
+          {
+            "name": "repetitive",
+            "k": 9,
+            "length": 100000
+          },
+          {
+            "name": "periodic",
+            "k": 9,
+            "length": 100000
+          }
+        ]
+      },
+      "entries": [
+        {
+          "participant": "Sample participant A",
+          "run_id": "sample-Sample participant A",
+          "created_utc": "2026-12-02T12:00:00Z",
+          "git_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "eligible": true,
+          "rank": 1,
+          "passed": 33,
+          "required": 33,
+          "wall_score_seconds": 0.842,
+          "cpu_score_seconds": 0.7578,
+          "peak_rss_bytes": 33554432,
+          "status": "eligible",
+          "repository_url": "https://github.com/SmithCSC258/kmer-contest"
+        },
+        {
+          "participant": "Sample participant B",
+          "run_id": "sample-Sample participant B",
+          "created_utc": "2026-12-02T12:00:00Z",
+          "git_commit": null,
+          "eligible": true,
+          "rank": 2,
+          "passed": 33,
+          "required": 33,
+          "wall_score_seconds": 1.236,
+          "cpu_score_seconds": 1.1124,
+          "peak_rss_bytes": 33554432,
+          "status": "eligible"
+        },
+        {
+          "participant": "Sample incomplete submission",
+          "run_id": "sample-Sample incomplete submission",
+          "created_utc": "2026-12-02T12:00:00Z",
+          "git_commit": null,
+          "eligible": false,
+          "rank": null,
+          "passed": 29,
+          "required": 33,
+          "wall_score_seconds": null,
+          "cpu_score_seconds": null,
+          "peak_rss_bytes": null,
+          "status": "incomplete_or_failed"
+        }
+      ]
+    },
+    {
+      "comparison_id": "sample-comparison-b",
+      "suite_id": "sample-suite-1000000",
+      "host": {
+        "machine_id": "Sample machine B",
+        "platform": "Sample Linux",
+        "machine": "x86_64",
+        "python": "3.12 (sample)",
+        "cpu_count": 4
+      },
+      "config": {
+        "repeats": 3,
+        "seed": 258,
+        "cases": [
+          {
+            "name": "empty",
+            "k": 1,
+            "length": 0
+          },
+          {
+            "name": "short",
+            "k": 1,
+            "length": 1
+          },
+          {
+            "name": "k_one",
+            "k": 1,
+            "length": 8
+          },
+          {
+            "name": "k_equals_length",
+            "k": 1,
+            "length": 9
+          },
+          {
+            "name": "overlap",
+            "k": 1,
+            "length": 12
+          },
+          {
+            "name": "final_window",
+            "k": 1,
+            "length": 12
+          },
+          {
+            "name": "single_base",
+            "k": 1,
+            "length": 8
+          },
+          {
+            "name": "mixed_bases",
+            "k": 1,
+            "length": 16
+          },
+          {
+            "name": "random",
+            "k": 9,
+            "length": 1000000
+          },
+          {
+            "name": "repetitive",
+            "k": 9,
+            "length": 1000000
+          },
+          {
+            "name": "periodic",
+            "k": 9,
+            "length": 1000000
+          }
+        ]
+      },
+      "entries": [
+        {
+          "participant": "Sample participant B",
+          "run_id": "sample-Sample participant B",
+          "created_utc": "2026-12-02T12:00:00Z",
+          "git_commit": null,
+          "eligible": true,
+          "rank": 1,
+          "passed": 33,
+          "required": 33,
+          "wall_score_seconds": 2.431,
+          "cpu_score_seconds": 2.1879,
+          "peak_rss_bytes": 33554432,
+          "status": "eligible"
+        },
+        {
+          "participant": "Sample participant A",
+          "run_id": "sample-Sample participant A",
+          "created_utc": "2026-12-02T12:00:00Z",
+          "git_commit": null,
+          "eligible": true,
+          "rank": 2,
+          "passed": 33,
+          "required": 33,
+          "wall_score_seconds": 3.118,
+          "cpu_score_seconds": 2.8062,
+          "peak_rss_bytes": 33554432,
+          "status": "eligible"
+        }
+      ]
+    }
+  ]
+}

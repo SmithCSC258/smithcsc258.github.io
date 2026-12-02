@@ -10,6 +10,8 @@ description: Final project requirements and milestones.
 
 [Final project repository: kmer-contest](https://github.com/SmithCSC258/kmer-contest)
 
+[View the k-mer counting contest leaderboard]({{ '/leaderboard/' | relative_url }})
+
 Build and improve a k-mer counter using tools developed in class, then use k-mer counts to investigate genetic diversity in village and breed dogs. The project combines implementation, benchmarking, a shared experimental design, assigned analyses, and a final report interpreting the computational and biological results.
 
 ## Required components

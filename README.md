@@ -88,6 +88,26 @@ If you host slides on Smith’s server, set `term.slides_base_url` and `term.sli
 
 This template has been used for a variety of course websites across institutions.
 
+### Updating the contest leaderboard
+
+Replace `assets/data/leaderboard.json` with the instructor export, then commit and
+push the file. The page at `/leaderboard/` fetches this file directly. The bundled
+file contains fictional results marked with `"sample_data": true`. Exported real
+results omit that field, which automatically removes the sample notice.
+
+Generate the file in the separate benchmark repository after collecting runs:
+
+```sh
+python -m harness.leaderboard results --output leaderboard.json
+```
+
+The site supports exporter schema version 1 and preserves group boundaries,
+entry order, and ranks. CPU time is the sum of per-workload medians. Peak memory
+is converted from bytes to MiB. The current exporter includes a commit but no
+repository URL. Optionally add `repository_url` to an entry to link its commit
+to an HTTPS GitHub repository. Without that field, the commit remains plain text.
+Benchmark execution stays in the benchmark repository.
+
 ### Local development environment
 
 Just the Class requires no special Jekyll plugins and can run on GitHub Pages' standard Jekyll compiler. To setup a local development environment, clone your template repository and follow the GitHub Docs on [Testing your GitHub Pages site locally with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).

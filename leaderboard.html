@@ -1,0 +1,30 @@
+---
+layout: page
+title: k-mer Counting Leaderboard
+parent: Deliverables
+nav_order: 5
+description: k-mer counting contest results by benchmark comparison group.
+---
+
+<h1>k-mer Counting Leaderboard</h1>
+<p>Lower runtime is better. Runtime is the sum of median times across the random, repetitive, and periodic workloads. Only submissions that pass every required correctness check receive a rank.</p>
+<div id="leaderboard" data-source="{{ '/assets/data/leaderboard.json' | relative_url }}">
+  <p id="leaderboard-state" role="status" aria-live="polite">Loading leaderboard…</p>
+  <p id="leaderboard-sample" class="leaderboard-notice" hidden><strong>Sample data — demonstration only.</strong> These are fictional participants and results.</p>
+  <div id="leaderboard-controls" hidden>
+    <label for="leaderboard-group"><strong>Comparison group</strong></label>
+    <select id="leaderboard-group" aria-describedby="leaderboard-help"></select>
+    <p id="leaderboard-help">Each machine and benchmark configuration has its own rankings. Select a group to view its results.</p>
+    <details><summary>Machine and benchmark configuration</summary><pre id="leaderboard-details"></pre></details>
+  </div>
+  <div id="leaderboard-results" class="leaderboard-table" hidden>
+    <table>
+      <caption id="leaderboard-caption"></caption>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Participant</th><th scope="col">Correctness</th><th scope="col">Runtime (s)</th><th scope="col">CPU time (s)</th><th scope="col">Peak memory (MiB)</th><th scope="col">Submission commit</th></tr></thead>
+      <tbody id="leaderboard-entries"></tbody>
+    </table>
+  </div>
+  <button id="leaderboard-retry" class="btn" type="button" hidden>Try again</button>
+</div>
+<noscript><p>Enable JavaScript to load the leaderboard.</p></noscript>
+<script src="{{ '/assets/js/leaderboard.js' | relative_url }}" defer></script>

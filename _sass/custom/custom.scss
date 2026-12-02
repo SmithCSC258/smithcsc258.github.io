@@ -19,6 +19,17 @@ iframe {
   max-width: 100%;
 }
 
+#leaderboard {
+  [hidden] { display: none !important; }
+  select { display: block; width: 100%; padding: .6rem; margin-top: .5rem; font: inherit; }
+  .leaderboard-notice { padding: 1rem; border-left: 4px solid #7253ed; background: #f5f3ff; }
+  .leaderboard-table { overflow-x: auto; }
+  table { display: table; min-width: 780px; }
+  caption { text-align: left; padding: .75rem 0; font-weight: 600; }
+  td:last-child { overflow-wrap: anywhere; max-width: 12rem; }
+  pre { max-height: 20rem; overflow: auto; }
+}
+
 details {
   @extend .mb-4;
 }
