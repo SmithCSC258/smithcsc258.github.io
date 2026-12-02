@@ -11,3 +11,6 @@ vendor/
 .DS_Store
 .Rhistory
 codex.log
+
+# Python collector cache
+__pycache__/

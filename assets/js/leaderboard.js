@@ -3,6 +3,7 @@
   const root = document.getElementById("leaderboard");
   const state = document.getElementById("leaderboard-state");
   const sample = document.getElementById("leaderboard-sample");
+  const collection = document.getElementById("leaderboard-collection");
   const controls = document.getElementById("leaderboard-controls");
   const selector = document.getElementById("leaderboard-group");
   const details = document.getElementById("leaderboard-details");
@@ -72,7 +73,8 @@
     entries.replaceChildren();
     details.textContent = JSON.stringify({
       comparison_id: group.comparison_id, suite_id: group.suite_id,
-      host: group.host, config: group.config
+      host: group.host, config: group.config, source: group.source,
+      retained_from_previous_collection: group.stale === true
     }, null, 2);
     caption.textContent = selector.selectedOptions[0].textContent;
     results.hidden = group.entries.length === 0;
@@ -101,7 +103,7 @@
 
   async function load() {
     state.textContent = "Loading leaderboard…";
-    retry.hidden = controls.hidden = results.hidden = sample.hidden = true;
+    retry.hidden = controls.hidden = results.hidden = sample.hidden = collection.hidden = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
@@ -111,6 +113,11 @@
       validate(payload);
       groups = payload.groups;
       sample.hidden = payload.sample_data !== true;
+      const failures = Array.isArray(payload.collection_errors) ? payload.collection_errors : [];
+      collection.hidden = failures.length === 0;
+      collection.textContent = failures.length
+        ? "Some sources could not be refreshed. Previous results are retained where available. Affected participants: " + failures.join(", ")
+        : "";
       selector.replaceChildren();
       if (!groups.length) {
         state.textContent = "No benchmark results have been published yet.";
@@ -119,7 +126,9 @@
       groups.forEach((group, index) => {
         const option = document.createElement("option");
         option.value = String(index);
-        option.textContent = `Group ${index + 1} · ${group.host.machine_id || "Machine unspecified"} · ${group.comparison_id.slice(0, 12)}`;
+        const source = group.source ? `${group.source.participant} · ` : "";
+        const stale = group.stale ? " · Previous results" : "";
+        option.textContent = `Group ${index + 1} · ${source}${group.host.machine_id || "Machine unspecified"} · ${group.comparison_id.slice(0, 12)}${stale}`;
         selector.append(option);
       });
       controls.hidden = false;

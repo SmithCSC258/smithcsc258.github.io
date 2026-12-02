@@ -108,6 +108,52 @@ repository URL. Optionally add `repository_url` to an entry to link its commit
 to an HTTPS GitHub repository. Without that field, the commit remains plain text.
 Benchmark execution stays in the benchmark repository.
 
+### Collecting student-reported results
+
+The Pages workflow collects exported results on each deployment, on manual runs,
+and every two hours. GitHub schedules may run later than their requested time.
+It commits changed JSON and deploys the same checkout so updates publish even
+though commits made by `GITHUB_TOKEN` do not trigger another push workflow.
+
+Maintain the repository roster in `_data/leaderboard-roster.json`:
+
+```json
+{
+  "participant": "Cass",
+  "repository": "https://github.com/CassLee27/kmer-contest",
+  "path": "leaderboard.json",
+  "source_participant": "Cass"
+}
+```
+
+Each object belongs in the roster array. `path` defaults to `leaderboard.json`
+and the default branch is used unless `branch` is supplied. `source_participant`
+must match the participant name inside the exported JSON. It defaults to the
+display name in `participant`. Public template-created repositories work without
+being forks. The workflow token can read public sources. Private repositories
+require separate read access.
+
+Students should generate their export with the benchmark tools, using their
+roster participant name when running the benchmark, then commit and push
+`leaderboard.json` to their repository. The collector reads JSON only and does
+not run student code or GitHub Actions from student repositories.
+
+To collect locally:
+
+```sh
+python3 scripts/collect_leaderboard.py
+```
+
+The collector validates exports and selects only each roster participant's
+entries. Source comparison groups stay separate even when two sources report
+the same comparison ID. Exported ranks are preserved, so a selected entry can
+show a rank above 1 without the other participants from its original export.
+Repository links come from the roster. A failed source retains its previous
+results, marked as previous results in the selector, and displays a warning.
+An empty roster preserves the existing JSON. If no real results are available
+yet, the sample data remains explicitly labeled. The leaderboard explains that
+student-reported measurements and correctness checks are unverified.
+
 ### Local development environment
 
 Just the Class requires no special Jekyll plugins and can run on GitHub Pages' standard Jekyll compiler. To setup a local development environment, clone your template repository and follow the GitHub Docs on [Testing your GitHub Pages site locally with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).

@@ -223,5 +223,11 @@
         }
       ]
     }
+  ],
+  "collection_errors": [
+    "Cass",
+    "Jackie",
+    "Vivian",
+    "Renee"
   ]
 }
