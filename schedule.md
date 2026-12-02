@@ -42,10 +42,9 @@ Wednesday, September 23 is Mountain Day; no class will meet. Topics have shifted
 |  | Fri 11/20, midnight ET | **Assignment deadline** | [PSet-5]({{ '/pset-5/' | relative_url }}) due at the end of Friday |
 |  | Wed 11/25 & Fri 11/27 | **Thanksgiving recess — no class** |  |
 |  | Tue 12/1 | **Midterm deadline** | [Peer review]({{ "/peer-reviewer/" | relative_url }}) due |
-| **23** | Wed 12/2 | **[Final Project: k-mer Counting Pipeline]({{ '/sessions/23/' | relative_url }})** | Map the pipeline and identify functions to reuse, modify, or develop |
-| **24** | Fri 12/4 | **[Final Project: Prototype Testing]({{ '/sessions/24/' | relative_url }})** | Working k-mer counting prototype due for in-class testing |
-| **25** | Wed 12/9 | **[Final Project: Initial Submission]({{ '/sessions/25/' | relative_url }})** | Final project: first complete version |
-| **26** | Fri 12/11 | **[Final Project: Benchmarking and Code Review]({{ '/sessions/26/' | relative_url }})** | Final project: Jellyfish comparison, benchmarking, and formal team code review 3 |
-|  | Tue 12/15 | **No class meeting** | Final project: iteration plan |
+| **23** | Wed 12/2 | **[Final Project: k-mer Counting Pipeline]({{ '/sessions/23/' | relative_url }})** | Pipeline design and initial prototype |
+| **24** | Fri 12/4 | **[Final Project: Efficiency and Benchmarking]({{ '/sessions/24/' | relative_url }})** | Benchmark results and improved prototype. |
+| **25** | Wed 12/9 | **[Final Project: Genetic Diversity in Dogs]({{ '/sessions/25/' | relative_url }})** | Shared experimental design and assigned analyses. |
+| **26** | Fri 12/11 | **[Final Project: Village and Breed Dog Results]({{ '/sessions/26/' | relative_url }})** | Group results and preliminary class-wide interpretation. |
 |  | Tue 12/15, midnight ET (end of day) | **Midterm deadline** | [Final Wikipedia article and reflection]({{ '/midterm/' | relative_url }}) due |
-|  | Tue 12/22, 3 p.m. ET | **Final project deadline** | [Final Project: Iteration]({{ '/final-project/' | relative_url }}) due |
+|  | Sun 12/20, midnight ET (end of day) | **Final project deadline** | [Final report]({{ '/final-project/' | relative_url }}) due |
