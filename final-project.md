@@ -8,6 +8,8 @@ description: Final project requirements and milestones.
 
 # Final Project
 
+[Final project repository: kmer-contest](https://github.com/SmithCSC258/kmer-contest)
+
 Throughout the semester, students will complete checkpoints on component algorithms needed for the final project, including code reviews on October 7 and November 18. Code Review 2 focuses on the graph/reconstruction project. Students will then submit a project plan, a minimum viable implementation, and a first complete version of a substantial genomic data-processing tool. After in-class benchmarking and feedback, students will revise the tool and submit a final iteration and reflection. The project emphasizes algorithm design, correctness, performance evaluation, scalability, and justified implementation decisions. See the [Assignments page]({{ '/assignments/' | relative_url }}) for the component-algorithm checkpoint dates.
 
 ## Required components
