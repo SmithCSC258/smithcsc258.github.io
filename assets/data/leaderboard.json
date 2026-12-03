@@ -1,119 +1,94 @@
 {
   "schema_version": 1,
-  "sample_data": true,
   "ranking": "sum of per-case median wall seconds; lower is better",
   "submission_policy": "latest run per participant within each comparison group",
   "groups": [
     {
-      "comparison_id": "sample-comparison-a",
-      "suite_id": "sample-suite-100000",
+      "comparison_id": "b0fc1f6651e19b54798721093483e5417f306ea31b50d259ff3ae9106ae1c8d2",
+      "suite_id": "2253b543a98555d5da34b9d72fdf8aa398cbcef3a7837906e5a462101abc3489",
       "host": {
-        "machine_id": "Sample machine A",
-        "platform": "Sample Linux",
-        "machine": "x86_64",
-        "python": "3.12 (sample)",
-        "cpu_count": 4
+        "machine_id": "contest-linux-01",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+        "cpu_count": 10
       },
       "config": {
-        "repeats": 3,
-        "seed": 258,
+        "suite_version": "dna-overlapping-v1",
         "cases": [
           {
             "name": "empty",
-            "k": 1,
-            "length": 0
+            "k": 3,
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           },
           {
             "name": "short",
-            "k": 1,
-            "length": 1
+            "k": 3,
+            "length": 2,
+            "sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404"
           },
           {
-            "name": "k_one",
-            "k": 1,
-            "length": 8
+            "name": "whole",
+            "k": 4,
+            "length": 4,
+            "sha256": "1dff3e84fe7877e0673b69bbddcf40124e396e3f9943dd890c91b6a09adb9af0"
           },
           {
-            "name": "k_equals_length",
+            "name": "single",
             "k": 1,
-            "length": 9
+            "length": 8,
+            "sha256": "b28b7e7e6b70661dfee15d5290c4bca097ca145f721c4fbc4de73ad1d1660b8b"
           },
           {
             "name": "overlap",
-            "k": 1,
-            "length": 12
+            "k": 2,
+            "length": 5,
+            "sha256": "11770b3ea657fe68cba19675143e4715c8de9d763d3c21a85af6b7513d43997d"
           },
           {
-            "name": "final_window",
-            "k": 1,
-            "length": 12
-          },
-          {
-            "name": "single_base",
-            "k": 1,
-            "length": 8
-          },
-          {
-            "name": "mixed_bases",
-            "k": 1,
-            "length": 16
+            "name": "last-window",
+            "k": 2,
+            "length": 5,
+            "sha256": "7f5d6eb930d2ff1a3521dbcf62b748f63e0d5dcd278294cb1b454f08cf49c523"
           },
           {
             "name": "random",
             "k": 9,
-            "length": 100000
+            "length": 1000000,
+            "sha256": "d3cdce85e72863755ef811481c8156aaa919f16d4c7f837ebd9ac0d5077e6f48"
           },
           {
             "name": "repetitive",
             "k": 9,
-            "length": 100000
+            "length": 1000000,
+            "sha256": "e23c0cda5bcdecddec446b54439995c7260c8cdcf2953eec9f5cdb6948e5898d"
           },
           {
             "name": "periodic",
             "k": 9,
-            "length": 100000
+            "length": 1000000,
+            "sha256": "332e6070174c1d6172f388e9362b03229b9485bbaa2d135c2e29b6e6f98648f2"
           }
-        ]
+        ],
+        "repeats": 5,
+        "seed": 258,
+        "timeout": 30.0,
+        "max_output_bytes": 64000000,
+        "metric_version": "wait4-end-to-end-v1",
+        "harness_sha256": "d6905ff5c59993ec390f56035f48f3d279e8e033339dfb3c69197311abb0ca81",
+        "cli_sha256": "c87891398cf79db4157936d3ae9f19fb657e98334a27a12534cd08174fb6d623"
       },
       "entries": [
         {
-          "participant": "Sample participant A",
-          "run_id": "sample-Sample participant A",
-          "created_utc": "2026-12-02T12:00:00Z",
-          "git_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "eligible": true,
-          "rank": 1,
-          "passed": 33,
-          "required": 33,
-          "wall_score_seconds": 0.842,
-          "cpu_score_seconds": 0.7578,
-          "peak_rss_bytes": 33554432,
-          "status": "eligible",
-          "repository_url": "https://github.com/SmithCSC258/kmer-contest"
-        },
-        {
-          "participant": "Sample participant B",
-          "run_id": "sample-Sample participant B",
-          "created_utc": "2026-12-02T12:00:00Z",
-          "git_commit": null,
-          "eligible": true,
-          "rank": 2,
-          "passed": 33,
-          "required": 33,
-          "wall_score_seconds": 1.236,
-          "cpu_score_seconds": 1.1124,
-          "peak_rss_bytes": 33554432,
-          "status": "eligible"
-        },
-        {
-          "participant": "Sample incomplete submission",
-          "run_id": "sample-Sample incomplete submission",
-          "created_utc": "2026-12-02T12:00:00Z",
-          "git_commit": null,
+          "participant": "badexample",
+          "run_id": "20261203T231228Z-3bd8b1fc7f81",
+          "created_utc": "2026-12-03T23:12:28.704084+00:00",
+          "git_commit": "9169b8958e07fba253d5fadcaa5a0bd2792a1c0a",
           "eligible": false,
           "rank": null,
-          "passed": 29,
-          "required": 33,
+          "passed": 30,
+          "required": 45,
           "wall_score_seconds": null,
           "cpu_score_seconds": null,
           "peak_rss_bytes": null,
@@ -122,112 +97,125 @@
       ]
     },
     {
-      "comparison_id": "sample-comparison-b",
-      "suite_id": "sample-suite-1000000",
+      "comparison_id": "60dda8d52a3f1261ac0a37bbe932e850242c2e77708d3c926d52ee7e2cfe4365",
+      "suite_id": "d1984d0511170f614eb6878328398a20ea43f1c72be690b96f8de4ac55f84d86",
       "host": {
-        "machine_id": "Sample machine B",
-        "platform": "Sample Linux",
-        "machine": "x86_64",
-        "python": "3.12 (sample)",
-        "cpu_count": 4
+        "machine_id": "instructor-mac",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+        "cpu_count": 10
       },
       "config": {
-        "repeats": 3,
-        "seed": 258,
+        "suite_version": "dna-overlapping-v1",
         "cases": [
           {
             "name": "empty",
-            "k": 1,
-            "length": 0
+            "k": 3,
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           },
           {
             "name": "short",
-            "k": 1,
-            "length": 1
+            "k": 3,
+            "length": 2,
+            "sha256": "472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404"
           },
           {
-            "name": "k_one",
-            "k": 1,
-            "length": 8
+            "name": "whole",
+            "k": 4,
+            "length": 4,
+            "sha256": "1dff3e84fe7877e0673b69bbddcf40124e396e3f9943dd890c91b6a09adb9af0"
           },
           {
-            "name": "k_equals_length",
+            "name": "single",
             "k": 1,
-            "length": 9
+            "length": 8,
+            "sha256": "b28b7e7e6b70661dfee15d5290c4bca097ca145f721c4fbc4de73ad1d1660b8b"
           },
           {
             "name": "overlap",
-            "k": 1,
-            "length": 12
+            "k": 2,
+            "length": 5,
+            "sha256": "11770b3ea657fe68cba19675143e4715c8de9d763d3c21a85af6b7513d43997d"
           },
           {
-            "name": "final_window",
-            "k": 1,
-            "length": 12
-          },
-          {
-            "name": "single_base",
-            "k": 1,
-            "length": 8
-          },
-          {
-            "name": "mixed_bases",
-            "k": 1,
-            "length": 16
+            "name": "last-window",
+            "k": 2,
+            "length": 5,
+            "sha256": "7f5d6eb930d2ff1a3521dbcf62b748f63e0d5dcd278294cb1b454f08cf49c523"
           },
           {
             "name": "random",
             "k": 9,
-            "length": 1000000
+            "length": 100000,
+            "sha256": "1ddda37fcbdbb9305df691f2b60a7121b4bf1459c9f530df6f5e438f603e9fd5"
           },
           {
             "name": "repetitive",
             "k": 9,
-            "length": 1000000
+            "length": 100000,
+            "sha256": "e6631225e83d23bf67657e85109ad5deb3570e1405d7aaa23a2485ae8582c143"
           },
           {
             "name": "periodic",
             "k": 9,
-            "length": 1000000
+            "length": 100000,
+            "sha256": "0db487d2a8aaab361e57960c2cc612bd84b7288167c3314331ba2f29585db0ff"
           }
-        ]
+        ],
+        "repeats": 3,
+        "seed": 258,
+        "timeout": 900.0,
+        "max_output_bytes": 64000000,
+        "metric_version": "wait4-end-to-end-v1",
+        "harness_sha256": "d6905ff5c59993ec390f56035f48f3d279e8e033339dfb3c69197311abb0ca81",
+        "cli_sha256": "c87891398cf79db4157936d3ae9f19fb657e98334a27a12534cd08174fb6d623"
       },
       "entries": [
         {
-          "participant": "Sample participant B",
-          "run_id": "sample-Sample participant B",
-          "created_utc": "2026-12-02T12:00:00Z",
-          "git_commit": null,
+          "participant": "cass",
+          "run_id": "20261203T235634Z-d8969658b473",
+          "created_utc": "2026-12-03T23:56:34.848416+00:00",
+          "git_commit": "4e9dc193f32cbf5ce4b454c4920d36ef357ba19d",
           "eligible": true,
           "rank": 1,
-          "passed": 33,
-          "required": 33,
-          "wall_score_seconds": 2.431,
-          "cpu_score_seconds": 2.1879,
-          "peak_rss_bytes": 33554432,
+          "passed": 27,
+          "required": 27,
+          "wall_score_seconds": 0.16689895899799012,
+          "cpu_score_seconds": 0.123745,
+          "peak_rss_bytes": 28688384,
           "status": "eligible"
         },
         {
-          "participant": "Sample participant A",
-          "run_id": "sample-Sample participant A",
-          "created_utc": "2026-12-02T12:00:00Z",
-          "git_commit": null,
-          "eligible": true,
-          "rank": 2,
-          "passed": 33,
-          "required": 33,
-          "wall_score_seconds": 3.118,
-          "cpu_score_seconds": 2.8062,
-          "peak_rss_bytes": 33554432,
-          "status": "eligible"
+          "participant": "tanya",
+          "run_id": "20261203T235636Z-4b4dc550cf72",
+          "created_utc": "2026-12-03T23:56:36.383123+00:00",
+          "git_commit": "7caf7b79c2da33349d7df9bced2a4c01a05e1f3e",
+          "eligible": false,
+          "rank": null,
+          "passed": 0,
+          "required": 27,
+          "wall_score_seconds": null,
+          "cpu_score_seconds": null,
+          "peak_rss_bytes": null,
+          "status": "incomplete_or_failed"
+        },
+        {
+          "participant": "textbook-baseline",
+          "run_id": "20261203T231955Z-b2ee9c904912",
+          "created_utc": "2026-12-03T23:19:55.300191+00:00",
+          "git_commit": "9169b8958e07fba253d5fadcaa5a0bd2792a1c0a",
+          "eligible": false,
+          "rank": null,
+          "passed": 21,
+          "required": 27,
+          "wall_score_seconds": null,
+          "cpu_score_seconds": null,
+          "peak_rss_bytes": null,
+          "status": "incomplete_or_failed"
         }
       ]
     }
-  ],
-  "collection_errors": [
-    "Cass",
-    "Jackie",
-    "Vivian",
-    "Renee"
   ]
 }

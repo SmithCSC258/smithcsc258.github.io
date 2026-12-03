@@ -90,69 +90,30 @@ This template has been used for a variety of course websites across institutions
 
 ### Updating the contest leaderboard
 
-Replace `assets/data/leaderboard.json` with the instructor export, then commit and
-push the file. The page at `/leaderboard/` fetches this file directly. The bundled
-file contains fictional results marked with `"sample_data": true`. Exported real
-results omit that field, which automatically removes the sample notice.
-
-Generate the file in the separate benchmark repository after collecting runs:
+After running new benchmarks, regenerate the export from the
+`kmer-count-benchmarking` repository:
 
 ```sh
-python -m harness.leaderboard results --output leaderboard.json
+python3 -m harness.leaderboard results --output leaderboard.json
 ```
 
-The site supports exporter schema version 1 and preserves group boundaries,
-entry order, and ranks. CPU time is the sum of per-workload medians. Peak memory
-is converted from bytes to MiB. The current exporter includes a commit but no
-repository URL. Optionally add `repository_url` to an entry to link its commit
-to an HTTPS GitHub repository. Without that field, the commit remains plain text.
-Benchmark execution stays in the benchmark repository.
+Copy the exported `leaderboard.json` to `assets/data/leaderboard.json` in this
+repository, then commit and push it to `main` to redeploy to GitHub Pages. The
+leaderboard fetches the bundled file from the course site's origin. Include
+only this JSON file from the benchmark repository in the site deployment.
 
-### Collecting student-reported results
+The site uses export schema version 1 and preserves each comparison group's
+entry order and supplied ranks. It opens to the `instructor-mac` results for
+100,000 bases, three repeats, and a 900-second timeout when that group is
+present. The group selector provides access to the other comparisons.
 
-The Pages workflow collects exported results on each deployment, on manual runs,
-and every two hours. GitHub schedules may run later than their requested time.
-It commits changed JSON and deploys the same checkout so updates publish even
-though commits made by `GITHUB_TOKEN` do not trigger another push workflow.
-
-Maintain the repository roster in `_data/leaderboard-roster.json`:
-
-```json
-{
-  "participant": "Cass",
-  "repository": "https://github.com/CassLee27/kmer-contest",
-  "path": "leaderboard.json",
-  "source_participant": "Cass"
-}
-```
-
-Each object belongs in the roster array. `path` defaults to `leaderboard.json`
-and the default branch is used unless `branch` is supplied. `source_participant`
-must match the participant name inside the exported JSON. It defaults to the
-display name in `participant`. Public template-created repositories work without
-being forks. The workflow token can read public sources. Private repositories
-require separate read access.
-
-Students should generate their export with the benchmark tools, using their
-roster participant name when running the benchmark, then commit and push
-`leaderboard.json` to their repository. The collector reads JSON only and does
-not run student code or GitHub Actions from student repositories.
-
-To collect locally:
+The repository roster and collector are available for local collection. Use
+an explicit destination outside the public site assets to save a separate
+student-reported export.
 
 ```sh
-python3 scripts/collect_leaderboard.py
+python3 scripts/collect_leaderboard.py --output /tmp/student-leaderboard.json
 ```
-
-The collector validates exports and selects only each roster participant's
-entries. Source comparison groups stay separate even when two sources report
-the same comparison ID. Exported ranks are preserved, so a selected entry can
-show a rank above 1 without the other participants from its original export.
-Repository links come from the roster. A failed source retains its previous
-results, marked as previous results in the selector, and displays a warning.
-An empty roster preserves the existing JSON. If no real results are available
-yet, the sample data remains explicitly labeled. The leaderboard explains that
-student-reported measurements and correctness checks are unverified.
 
 ### Local development environment
 

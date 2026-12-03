@@ -2,5 +2,7 @@
   {"participant": "Cass", "repository": "https://github.com/CassLee27/kmer-contest"},
   {"participant": "Jackie", "repository": "https://github.com/jwiechmann1/kmer-contest"},
   {"participant": "Vivian", "repository": "https://github.com/vivianmyers/kmer-contest"},
-  {"participant": "Renee", "repository": "https://github.com/ReneejwYu/kmer-contest"}
+  {"participant": "Renee", "repository": "https://github.com/ReneejwYu/kmer-contest"},
+  {"participant": "Tanya", "repository": "https://github.com/TanyaCST/kmer-counting"},
+  {"participant": "Textbook Baseline", "repository": "https://github.com/rando2/kmer-counting-slow"}
 ]

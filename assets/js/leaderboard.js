@@ -11,6 +11,7 @@
   const caption = document.getElementById("leaderboard-caption");
   const entries = document.getElementById("leaderboard-entries");
   const retry = document.getElementById("leaderboard-retry");
+  const performanceWorkloads = ["random", "repetitive", "periodic"];
   let groups = [];
 
   function validate(payload) {
@@ -84,7 +85,8 @@
       const row = document.createElement("tr");
       cell(row, entry.rank === null ? "Unranked" : String(entry.rank));
       cell(row, entry.participant);
-      const status = entry.eligible ? "Passed" : "Incomplete or failed";
+      const passed = entry.status ? entry.status === "eligible" : entry.eligible === true;
+      const status = passed ? "Passed" : "Incomplete or failed";
       cell(row, `${entry.passed} / ${entry.required} — ${status}`);
       cell(row, metric(entry.wall_score_seconds));
       cell(row, metric(entry.cpu_score_seconds));
@@ -132,7 +134,13 @@
         selector.append(option);
       });
       controls.hidden = false;
-      selector.value = "0";
+      const defaultIndex = groups.findIndex(({host, config}) =>
+        host.machine_id === "instructor-mac" && config.repeats === 3 && config.timeout === 900 &&
+        performanceWorkloads.every(name =>
+          config.cases?.some(workload => workload.name === name && workload.length === 100000)
+        )
+      );
+      selector.value = String(Math.max(0, defaultIndex));
       showGroup();
     } catch {
       state.textContent = "Unable to load the leaderboard. Please try again or check back later.";

@@ -7,8 +7,7 @@ description: k-mer counting contest results by benchmark comparison group.
 ---
 
 <h1>k-mer Counting Leaderboard</h1>
-<p>Lower runtime is better. Runtime is the sum of median times across the random, repetitive, and periodic workloads. Only submissions that pass every required correctness check receive a rank.</p>
-<p class="leaderboard-notice"><strong>Student-reported results.</strong> Measurements and correctness checks are supplied by students and have not been independently verified by the instructor. Hardware and settings can differ. Each source and comparison group is displayed separately.</p>
+<p>Runtime and CPU time each sum the median times across the random, repetitive, and periodic workloads. Lower runtime is better. Peak memory is the highest memory use across all trials. A submission must pass every required trial to receive a rank.</p>
 <div id="leaderboard" data-source="{{ '/assets/data/leaderboard.json' | relative_url }}">
   <p id="leaderboard-state" role="status" aria-live="polite">Loading leaderboard…</p>
   <p id="leaderboard-sample" class="leaderboard-notice" hidden><strong>Sample data — demonstration only.</strong> These are fictional participants and results.</p>
