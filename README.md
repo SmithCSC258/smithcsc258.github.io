@@ -97,15 +97,21 @@ After running new benchmarks, regenerate the export from the
 python3 -m harness.leaderboard results --output leaderboard.json
 ```
 
-Copy the exported `leaderboard.json` to `assets/data/leaderboard.json` in this
-repository, then commit and push it to `main` to redeploy to GitHub Pages. The
-leaderboard fetches the bundled file from the course site's origin. Include
+Keep only the `instructor-mac` comparison groups in the site's
+`assets/data/leaderboard.json`. Run this from the benchmark repository, then
+commit and push the updated site file to `main` to redeploy to GitHub Pages.
+
+```sh
+jq '.groups |= map(select(.host.machine_id == "instructor-mac"))' leaderboard.json > /path/to/csc258-site/assets/data/leaderboard.json
+```
+
+The leaderboard fetches the bundled file from the course site's origin. Include
 only this JSON file from the benchmark repository in the site deployment.
 
 The site uses export schema version 1 and preserves each comparison group's
 entry order and supplied ranks. It opens to the `instructor-mac` results for
 100,000 bases, three repeats, and a 900-second timeout when that group is
-present. The group selector provides access to the other comparisons.
+present. The group selector provides access to any other Mac comparisons.
 
 The repository roster and collector are available for local collection. Use
 an explicit destination outside the public site assets to save a separate
