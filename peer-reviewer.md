@@ -2,7 +2,8 @@
 layout: page
 title: Peer Reviewer
 nav_order: 4
-parent: Deliverables
+parent: Midterm
+grand_parent: Deliverables
 description: Midterm Wikipedia article peer review assignments.
 ---
 
