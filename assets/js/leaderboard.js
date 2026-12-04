@@ -128,9 +128,19 @@
       groups.forEach((group, index) => {
         const option = document.createElement("option");
         option.value = String(index);
-        const source = group.source ? `${group.source.participant} · ` : "";
-        const stale = group.stale ? " · Previous results" : "";
-        option.textContent = `Group ${index + 1} · ${source}${group.host.machine_id || "Machine unspecified"} · ${group.comparison_id.slice(0, 12)}${stale}`;
+        const {cases, repeats, timeout} = group.config;
+        const lengths = [...new Set((cases ?? [])
+          .filter(workload => performanceWorkloads.includes(workload.name))
+          .map(workload => workload.length)
+          .filter(Number.isInteger))];
+        option.textContent = [
+          group.source?.participant,
+          group.host.machine_id || "Machine unspecified",
+          lengths.length && `${lengths.map(length => length.toLocaleString()).join(" / ")} bases`,
+          Number.isInteger(repeats) && `${repeats} ${repeats === 1 ? "repeat" : "repeats"}`,
+          Number.isFinite(timeout) && `${timeout.toLocaleString()} s timeout`,
+          group.stale && "Previous results"
+        ].filter(Boolean).join(" · ");
         selector.append(option);
       });
       controls.hidden = false;
