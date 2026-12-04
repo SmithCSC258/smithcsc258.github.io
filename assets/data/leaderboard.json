@@ -137,12 +137,26 @@
           "status": "eligible"
         },
         {
+          "participant": "susie",
+          "run_id": "20261204T184749Z-5b69d3029a78",
+          "created_utc": "2026-12-04T18:47:49.586878+00:00",
+          "git_commit": "6886a17e770b3142dd2c97dd8a7e801d636c42df",
+          "eligible": true,
+          "rank": 5,
+          "passed": 27,
+          "required": 27,
+          "wall_score_seconds": 0.17176470898994012,
+          "cpu_score_seconds": 0.12230099999999999,
+          "peak_rss_bytes": 28688384,
+          "status": "eligible"
+        },
+        {
           "participant": "tanya",
           "run_id": "20261204T180009Z-c78a29a41b4c",
           "created_utc": "2026-12-04T18:00:09.131231+00:00",
           "git_commit": "b2b7e93578519757eb1379cfce8d4e5e5a30da75",
           "eligible": true,
-          "rank": 5,
+          "rank": 6,
           "passed": 27,
           "required": 27,
           "wall_score_seconds": 0.17652849899604917,
@@ -156,27 +170,13 @@
           "created_utc": "2026-12-03T23:19:55.300191+00:00",
           "git_commit": "9169b8958e07fba253d5fadcaa5a0bd2792a1c0a",
           "eligible": true,
-          "rank": 6,
+          "rank": 7,
           "passed": 27,
           "required": 27,
           "wall_score_seconds": 1760.3808451259993,
           "cpu_score_seconds": 1759.1114969999999,
           "peak_rss_bytes": 27394048,
           "status": "eligible"
-        },
-        {
-          "participant": "susie",
-          "run_id": "20261204T183806Z-dd9bc93e2eaf",
-          "created_utc": "2026-12-04T18:38:06.968444+00:00",
-          "git_commit": "64b594b8421d2faf91e622ff37a7206ae4503721",
-          "eligible": false,
-          "rank": null,
-          "passed": 0,
-          "required": 27,
-          "wall_score_seconds": null,
-          "cpu_score_seconds": null,
-          "peak_rss_bytes": null,
-          "status": "incomplete_or_failed"
         }
       ]
     }
