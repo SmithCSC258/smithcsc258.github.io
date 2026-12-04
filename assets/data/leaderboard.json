@@ -95,6 +95,20 @@
           "status": "eligible"
         },
         {
+          "participant": "textbook-baseline",
+          "run_id": "20261203T231955Z-b2ee9c904912",
+          "created_utc": "2026-12-03T23:19:55.300191+00:00",
+          "git_commit": "9169b8958e07fba253d5fadcaa5a0bd2792a1c0a",
+          "eligible": true,
+          "rank": 2,
+          "passed": 27,
+          "required": 27,
+          "wall_score_seconds": 1760.3808451259993,
+          "cpu_score_seconds": 1759.1114969999999,
+          "peak_rss_bytes": 27394048,
+          "status": "eligible"
+        },
+        {
           "participant": "tanya",
           "run_id": "20261203T235636Z-4b4dc550cf72",
           "created_utc": "2026-12-03T23:56:36.383123+00:00",
@@ -102,20 +116,6 @@
           "eligible": false,
           "rank": null,
           "passed": 0,
-          "required": 27,
-          "wall_score_seconds": null,
-          "cpu_score_seconds": null,
-          "peak_rss_bytes": null,
-          "status": "incomplete_or_failed"
-        },
-        {
-          "participant": "textbook-baseline",
-          "run_id": "20261203T231955Z-b2ee9c904912",
-          "created_utc": "2026-12-03T23:19:55.300191+00:00",
-          "git_commit": "9169b8958e07fba253d5fadcaa5a0bd2792a1c0a",
-          "eligible": false,
-          "rank": null,
-          "passed": 21,
           "required": 27,
           "wall_score_seconds": null,
           "cpu_score_seconds": null,
