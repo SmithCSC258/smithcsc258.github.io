@@ -25,6 +25,7 @@ Build and improve a k-mer counter using tools developed in class, then use k-mer
 - [A fast, lock-free approach for efficient parallel counting of occurrences of k-mers](https://academic.oup.com/bioinformatics/article/27/6/764/234905)
 - [Creating and Using Minimizer Sketches in Computational Genomics (PDF)](https://journals.sagepub.com/doi/pdf/10.1089/cmb.2023.0094)
 - [A benchmark study of k-mer counting methods for high-throughput sequencing](https://pmc.ncbi.nlm.nih.gov/articles/PMC6280066/)
+- [Bitshifting implementation](https://github.com/rando2/kmer-counting-bitshift/blob/main/src/kmer_tool/counter.py)
 
 ## Project schedule
 
