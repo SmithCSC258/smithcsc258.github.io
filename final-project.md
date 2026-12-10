@@ -14,13 +14,32 @@ description: Final project requirements and milestones.
 
 [View the k-mer counting benchmarks]({{ '/final-project/benchmarks/' | relative_url }})
 
-Build and improve a k-mer counter using tools developed in class, then use k-mer counts to investigate genetic diversity in village and breed dogs. The project combines implementation, benchmarking, a shared experimental design, assigned analyses, and a final report interpreting the computational and biological results.
+Build and improve a k-mer counter using tools developed in class. Benchmark your final implementation and reflect on its design, performance, and suitability for biological sequence data.
 
-## Required components
-- Functional implementation with clear documentation
-- Benchmarking on at least one real or simulated dataset
-- Analysis of time, memory, and scalability tradeoffs
-- Final write-up describing design choices, results, and limitations
+## Deliverables
+
+### 1. Final implementation — GitHub
+
+Push your final, working implementation to your GitHub repository.
+
+### 2. Performance evaluation — Zuul
+
+- Run the instructor-provided benchmark script on Zuul using your final implementation. See the [December 11 class page]({{ '/sessions/26/' | relative_url }}) for the command and setup instructions.
+- Attempt every specified combination of read count and k.
+- Results are collected automatically, so no separate submission is required.
+
+### 3. Reflection
+
+Write a reflection on the strengths and limitations of your implementation. Address all six questions below.
+
+| Topic | Reflection question |
+|:---|:---|
+| Algorithm design | Describe your final approach to k-mer counting. What algorithms and data structures did you select, and why? |
+| Optimization | What optimizations did you explore throughout this project? Which were successful, which were unsuccessful, and why do you think you obtained these results? |
+| Performance | How did your implementation's runtime and memory usage scale with input size and k? How did its performance compare with other implementations in the class and with Jellyfish? What factors might explain these differences? |
+| Generalizability | In eukaryotic genomics, we often use substantially larger values of k (e.g., 18–31). If you had designed your implementation for larger values of k rather than k = 9, what would you have done differently? Explain your reasoning. |
+| Biological validity | What assumptions does your implementation make about the biological sequences it processes? Are there characteristics of real sequencing data or biological sequences that your implementation does not currently account for? How might these limitations affect the interpretation of your results? |
+| Future work | If you had another two weeks to develop your implementation, what improvements would you prioritize, and why? |
 
 ## Optional supplementary reading
 
@@ -38,6 +57,6 @@ Build and improve a k-mer counter using tools developed in class, then use k-mer
 | **Friday, December 4** | How can we make our implementations more efficient? | Benchmark results and improved prototype |
 | **Wednesday, December 9** | Can k-mer counts help us study genetic diversity in dogs? | Shared experimental design and assigned analyses |
 | **Friday, December 11** | What do our results tell us about village and breed dogs? | Group results and preliminary class-wide interpretation |
-| **Sunday, December 20 at midnight (end of day, Eastern Time)** | What did we learn, computationally and biologically? | Final report |
+| **Sunday, December 20 at midnight (end of day, Eastern Time)** | What did you learn about your implementation? | Final project deliverables |
 
 **Hard deadline:** Tuesday, December 22, at 3 p.m. Eastern Time.
