@@ -1,0 +1,137 @@
+(() => {
+  "use strict";
+
+  const plot = document.getElementById("benchmark-plot");
+  const selector = document.getElementById("benchmark-measurement");
+  const legend = document.getElementById("benchmark-legend");
+  const canvas = plot.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const colors = ["#005ea2", "#a43a00", "#6f42a5", "#12705a"];
+  const formatter = new Intl.NumberFormat("en", {notation: "compact"});
+  const number = text => Number(text.replace(/,/g, "").trim());
+
+  // Read the server export directly so the tables and chart share their source.
+  const tables = Array.from(document.querySelectorAll(".csc258-benchmark-results table"))
+    .filter(table => table.caption && table.tHead && table.tBodies.length)
+    .map(table => ({
+      title: table.caption.textContent.trim(),
+      reads: Array.from(table.tHead.rows[0].cells).slice(1)
+        .map(cell => number(cell.textContent.replace(/\s+reads?\s*$/i, ""))),
+      rows: Array.from(table.tBodies[0].rows, row => ({
+        name: row.cells[0].textContent.trim(),
+        values: Array.from(row.cells).slice(1).map(cell => number(cell.textContent))
+      }))
+    }))
+    .filter(table => table.reads.length && table.reads.every(reads => reads > 0));
+  if (!tables.length) return;
+
+  for (const [index, table] of tables.entries()) {
+    selector.add(new Option(table.title, String(index)));
+  }
+
+  function draw() {
+    const {title, reads, rows} = tables[Number(selector.value)];
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (width < 100 || height < 100) return;
+
+    const pixelRatio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.scale(pixelRatio, pixelRatio);
+    context.font = "12px system-ui, sans-serif";
+    const foreground = getComputedStyle(plot).color;
+    canvas.setAttribute("aria-label", title + " by read count. Exact values are in the tables below.");
+
+    const values = rows.flatMap(row => row.values).filter(value => Number.isFinite(value) && value > 0);
+    if (!values.length) {
+      context.fillStyle = foreground;
+      context.fillText("No successful measurements for this configuration.", 10, 22);
+      return;
+    }
+
+    const left = 52;
+    const right = width - 22;
+    const top = 15;
+    const bottom = height - 50;
+    const firstPower = Math.floor(Math.log10(Math.min(...values)));
+    const lastPower = Math.max(firstPower + 1, Math.ceil(Math.log10(Math.max(...values))));
+    const minRead = Math.log10(Math.min(...reads));
+    const maxRead = Math.log10(Math.max(...reads));
+    const x = count => minRead === maxRead ? (left + right) / 2 :
+      left + (Math.log10(count) - minRead) / (maxRead - minRead) * (right - left);
+    const y = value => bottom - (Math.log10(value) - firstPower) / (lastPower - firstPower) * (bottom - top);
+
+    context.fillStyle = foreground;
+    context.strokeStyle = foreground;
+    context.textAlign = "right";
+    context.textBaseline = "middle";
+    for (let power = firstPower; power <= lastPower; power += 1) {
+      const value = 10 ** power;
+      const rowY = y(value);
+      context.globalAlpha = 0.22;
+      context.beginPath();
+      context.moveTo(left, rowY);
+      context.lineTo(right, rowY);
+      context.stroke();
+      context.globalAlpha = 1;
+      context.fillText(formatter.format(value), left - 8, rowY);
+    }
+    context.textAlign = "center";
+    const labelSpacing = Math.max(1, Math.ceil(reads.length / Math.max(1, Math.floor((right - left) / 42))));
+    reads.forEach((count, index) => {
+      if (index % labelSpacing === 0 || index === reads.length - 1) {
+        context.fillText(formatter.format(count), x(count), bottom + 15);
+      }
+    });
+    context.fillText("Number of reads", (left + right) / 2, bottom + 34);
+
+    for (const [index, row] of rows.entries()) {
+      const color = colors[index % colors.length];
+      context.strokeStyle = context.fillStyle = color;
+      context.lineWidth = 2;
+      context.beginPath();
+      let connected = false;
+      reads.forEach((count, position) => {
+        const value = row.values[position];
+        if (!Number.isFinite(value) || value <= 0) {
+          connected = false;
+          return;
+        }
+        if (connected) context.lineTo(x(count), y(value));
+        else context.moveTo(x(count), y(value));
+        connected = true;
+      });
+      context.stroke();
+      reads.forEach((count, position) => {
+        const value = row.values[position];
+        if (!Number.isFinite(value) || value <= 0) return;
+        context.beginPath();
+        context.arc(x(count), y(value), 3.5, 0, 2 * Math.PI);
+        context.fill();
+      });
+    }
+  }
+
+  function update() {
+    const {rows} = tables[Number(selector.value)];
+    legend.replaceChildren(...rows.map((row, index) => {
+      const item = document.createElement("li");
+      const marker = document.createElement("span");
+      marker.textContent = "● ";
+      marker.style.color = colors[index % colors.length];
+      marker.setAttribute("aria-hidden", "true");
+      const hasResults = row.values.some(value => Number.isFinite(value) && value > 0);
+      item.append(marker, row.name + (hasResults ? "" : " (no plotted results)"));
+      return item;
+    }));
+    draw();
+  }
+
+  plot.hidden = false;
+  selector.addEventListener("change", update);
+  new ResizeObserver(draw).observe(canvas);
+  update();
+})();

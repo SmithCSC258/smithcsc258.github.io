@@ -121,6 +121,14 @@ student-reported export.
 python3 scripts/collect_leaderboard.py --output /tmp/student-leaderboard.json
 ```
 
+### Updating the final project benchmark plots
+
+Replace `_includes/benchmark-results.html` with the complete HTML section
+exported by the benchmark server. Keep the `csc258-benchmark-results` class,
+table captions, read-count column headers, and implementation row labels.
+The page plots the rendered tables directly. Numeric cells are plotted, and
+`Failed` and dash cells leave gaps. Commit and push the replacement to publish it.
+
 ### Local development environment
 
 Just the Class requires no special Jekyll plugins and can run on GitHub Pages' standard Jekyll compiler. To setup a local development environment, clone your template repository and follow the GitHub Docs on [Testing your GitHub Pages site locally with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
