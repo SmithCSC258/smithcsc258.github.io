@@ -2,11 +2,12 @@
   "use strict";
 
   const plot = document.getElementById("benchmark-plot");
-  const selector = document.getElementById("benchmark-measurement");
-  const legend = document.getElementById("benchmark-legend");
-  const canvas = plot.querySelector("canvas");
-  const context = canvas.getContext("2d");
-  if (!context) return;
+  const selector = document.getElementById("benchmark-k");
+  const charts = Array.from(plot.querySelectorAll("[data-metric]"), panel => {
+    const canvas = panel.querySelector("canvas");
+    return {panel, canvas, context: canvas.getContext("2d"), legend: panel.querySelector("ul")};
+  });
+  if (charts.some(chart => !chart.context)) return;
 
   const colors = ["#005ea2", "#a43a00", "#6f42a5", "#12705a"];
   const formatter = new Intl.NumberFormat("en", {notation: "compact"});
@@ -25,14 +26,19 @@
       }))
     }))
     .filter(table => table.reads.length && table.reads.every(reads => reads > 0));
-  if (!tables.length) return;
-
-  for (const [index, table] of tables.entries()) {
-    selector.add(new Option(table.title, String(index)));
+  const byK = new Map();
+  for (const table of tables) {
+    const match = table.title.match(/^(.+?)\s*[—–-]\s*k\s*=\s*(\d+)$/i);
+    if (!match) continue;
+    const [, metric, k] = match;
+    if (!charts.some(chart => chart.panel.dataset.metric === metric)) continue;
+    if (!byK.has(k)) byK.set(k, new Map());
+    byK.get(k).set(metric, table);
   }
+  if (!byK.size) return;
+  for (const k of byK.keys()) selector.add(new Option(k, k));
 
-  function draw() {
-    const {title, reads, rows} = tables[Number(selector.value)];
+  function draw({canvas, context}, {title, reads, rows}) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (width < 100 || height < 100) return;
@@ -115,8 +121,7 @@
     }
   }
 
-  function update() {
-    const {rows} = tables[Number(selector.value)];
+  function updateLegend(legend, rows) {
     legend.replaceChildren(...rows.map((row, index) => {
       const item = document.createElement("li");
       const marker = document.createElement("span");
@@ -127,11 +132,30 @@
       item.append(marker, row.name + (hasResults ? "" : " (no plotted results)"));
       return item;
     }));
-    draw();
+  }
+
+  function selectedTable(chart) {
+    return byK.get(selector.value).get(chart.panel.dataset.metric);
+  }
+
+  function update() {
+    for (const chart of charts) {
+      const table = selectedTable(chart);
+      chart.panel.hidden = !table;
+      if (!table) continue;
+      updateLegend(chart.legend, table.rows);
+      draw(chart, table);
+    }
   }
 
   plot.hidden = false;
   selector.addEventListener("change", update);
-  new ResizeObserver(draw).observe(canvas);
+  const observer = new ResizeObserver(() => {
+    for (const chart of charts) {
+      const table = selectedTable(chart);
+      if (table) draw(chart, table);
+    }
+  });
+  for (const chart of charts) observer.observe(chart.canvas);
   update();
 })();

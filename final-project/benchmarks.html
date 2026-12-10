@@ -10,14 +10,20 @@ permalink: /final-project/benchmarks/
 <h1>K-mer counting benchmarks</h1>
 
 <section id="benchmark-plot" hidden aria-labelledby="benchmark-plot-heading">
-  <h2 id="benchmark-plot-heading">Benchmark plot</h2>
-  <label for="benchmark-measurement">Measurement and k</label>
-  <select id="benchmark-measurement"></select>
+  <h2 id="benchmark-plot-heading">Benchmark plots</h2>
+  <label for="benchmark-k">k-mer length (k)</label>
+  <select id="benchmark-k"></select>
   <p>Both axes use a logarithmic scale. Failed and missing runs leave gaps.</p>
-  <ul id="benchmark-legend"></ul>
-  <canvas role="img" aria-describedby="benchmark-legend" style="display:block;width:100%;height:320px">
-    The benchmark tables below contain the plotted values.
-  </canvas>
+  {% assign metrics = "Wall time (seconds)|Peak memory (MiB)" | split: "|" %}
+  {% for metric in metrics %}
+  <div data-metric="{{ metric | escape }}">
+    <h3>{{ metric }}</h3>
+    <ul id="benchmark-legend-{{ forloop.index }}"></ul>
+    <canvas role="img" aria-describedby="benchmark-legend-{{ forloop.index }}" style="display:block;width:100%;height:320px">
+      The benchmark tables below contain the plotted values.
+    </canvas>
+  </div>
+  {% endfor %}
 </section>
 
 {% include benchmark-results.html %}
