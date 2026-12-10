@@ -1,0 +1,108 @@
+---
+layout: page
+title: K-mer counting benchmarks
+parent: Final Project
+grand_parent: Deliverables
+nav_order: 7
+permalink: /final-project/benchmarks/
+read_counts: ["1,000", "10,000", "100,000", "1,000,000", "10,000,000"]
+metrics:
+  - key: wall
+    label: Wall time (seconds)
+  - key: memory
+    label: Peak memory (MiB)
+benchmarks:
+  - k: 9
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["0.07","0.60","5.91","59.09","612.40"]
+        memory: ["12.84","13.34","13.36","17.40","21.47"]
+      - name: Jellyfish (Unity)
+        wall: ["0.04","0.14","0.56","5.50","55.31"]
+        memory: ["5.00","4.69","5.00","5.30","5.41"]
+  - k: 11
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["0.11","0.65","6.65","Failed","Failed"]
+        memory: ["42.65","43.24","43.23","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.03","0.21","1.93","10.86","95.85"]
+        memory: ["5.00","7.19","19.44","22.61","25.70"]
+  - k: 13
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["Failed","Failed","Failed","Failed","Failed"]
+        memory: ["Failed","Failed","Failed","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.03","0.27","3.01","27.66","159.43"]
+        memory: ["5.31","7.81","39.38","286.88","351.02"]
+  - k: 15
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["Failed","Failed","Failed","Failed","Failed"]
+        memory: ["Failed","Failed","Failed","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.02","0.27","3.18","31.16","265.88"]
+        memory: ["5.31","8.12","47.81","297.81","1,029.38"]
+  - k: 16
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["Failed","Failed","Failed","Failed","Failed"]
+        memory: ["Failed","Failed","Failed","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.03","0.26","3.24","32.85","330.81"]
+        memory: ["5.31","8.44","51.56","332.81","1,175.62"]
+  - k: 17
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["Failed","Failed","Failed","Failed","Failed"]
+        memory: ["Failed","Failed","Failed","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.03","0.25","3.24","34.18","520.37"]
+        memory: ["5.31","9.06","56.25","363.75","3,772.19"]
+  - k: 21
+    implementations:
+      - name: Halie (Zuul)
+        wall: ["Failed","Failed","Failed","Failed","Failed"]
+        memory: ["Failed","Failed","Failed","Failed","Failed"]
+      - name: Jellyfish (Unity)
+        wall: ["0.03","0.24","3.26","34.00","549.31"]
+        memory: ["5.31","10.00","72.19","498.44","5,371.25"]
+---
+
+<section class="csc258-benchmark-results" aria-labelledby="benchmark-title">
+  <h1 id="benchmark-title">K-mer counting benchmarks</h1>
+  <p>SRR1784122, English Cocker Spaniel. Times are wall-clock seconds. Memory is peak RSS in MiB. Dashes indicate no submitted result.</p>
+  <p><strong>Reference only:</strong> Jellyfish 2.3.0 ran on Unity (one counting thread, uncompressed FASTQ, binary database output). Python benchmarks ran on Zuul (gzip-compressed FASTQ, stdout discarded). Hardware, I/O and output differences prevent a controlled speedup comparison. Successful exit does not establish count correctness.</p>
+  <p>For repeated submissions, the latest recorded result per configuration is displayed. Failed runs are labeled, and their timings are excluded.</p>
+
+  {% for benchmark in page.benchmarks %}
+  <h2 id="k-{{ benchmark.k }}">k = {{ benchmark.k }}</h2>
+  {% for metric in page.metrics %}
+  <div class="table-wrapper">
+    <table>
+      <caption>{{ metric.label }} &mdash; k = {{ benchmark.k }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Implementation</th>
+          {% for count in page.read_counts %}
+          <th scope="col">{{ count }} reads</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for implementation in benchmark.implementations %}
+        {% assign measurements = implementation[metric.key] %}
+        <tr>
+          <th scope="row">{{ implementation.name | escape }}</th>
+          {% for count in page.read_counts %}
+          <td>{{ measurements[forloop.index0] | default: "—" }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</section>
