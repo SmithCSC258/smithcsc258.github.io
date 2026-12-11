@@ -131,10 +131,11 @@ Statuses such as `Failed`, `Killed`, and `Timeout` and dash cells leave gaps.
 Implementations without points for the selected metric and k stay in the tables
 and are omitted from that plot's legend.
 
-To change a public display name, replace the text inside its
-`<th scope="row">…</th>` cells throughout the HTML include. Use the same label
-in each table so the plots, hover labels, and legend colors agree. Commit and
-push the updated HTML to publish it.
+To change a public display name, edit `_data/benchmark_display_names.yml`.
+Use the exact exported row label as the key and the public nickname as its
+value. Keep Smith usernames out of this file. The site applies the mapping
+to the tables at build time, and the plots and hover labels use those names.
+Commit and push the changes to publish them.
 
 ### Local development environment
 

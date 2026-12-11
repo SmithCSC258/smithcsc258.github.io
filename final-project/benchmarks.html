@@ -29,5 +29,11 @@ permalink: /final-project/benchmarks/
   {% endfor %}
 </section>
 
-{% include benchmark-results.html %}
+{% capture benchmark_results %}{% include benchmark-results.html %}{% endcapture %}
+{% for entry in site.data.benchmark_display_names %}
+  {% capture original_header %}<th scope="row">{{ entry[0] | escape }}</th>{% endcapture %}
+  {% capture display_header %}<th scope="row">{{ entry[1] | escape }}</th>{% endcapture %}
+  {% assign benchmark_results = benchmark_results | replace: original_header, display_header %}
+{% endfor %}
+{{ benchmark_results }}
 <script src="{{ '/assets/js/benchmark-plot.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
