@@ -126,8 +126,15 @@ python3 scripts/collect_leaderboard.py --output /tmp/student-leaderboard.json
 Replace `_includes/benchmark-results.html` with the complete HTML section
 exported by the benchmark server. Keep the `csc258-benchmark-results` class,
 table captions, read-count column headers, and implementation row labels.
-The page plots the rendered tables directly. Numeric cells are plotted, and
-`Failed` and dash cells leave gaps. Commit and push the replacement to publish it.
+The page plots the rendered tables directly. Positive numeric cells are plotted.
+Statuses such as `Failed`, `Killed`, and `Timeout` and dash cells leave gaps.
+Implementations without points for the selected metric and k stay in the tables
+and are omitted from that plot's legend.
+
+To change a public display name, replace the text inside its
+`<th scope="row">…</th>` cells throughout the HTML include. Use the same label
+in each table so the plots, hover labels, and legend colors agree. Commit and
+push the updated HTML to publish it.
 
 ### Local development environment
 

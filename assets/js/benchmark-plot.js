@@ -19,6 +19,7 @@
   ];
   const formatter = new Intl.NumberFormat("en", {notation: "compact"});
   const number = text => Number(text.replace(/,/g, "").trim());
+  const canPlot = value => Number.isFinite(value) && value > 0;
 
   // Read the server export directly so the tables and chart share their source.
   const tables = Array.from(document.querySelectorAll(".csc258-benchmark-results table"))
@@ -37,10 +38,11 @@
   for (const table of tables) {
     const match = table.title.match(/^(.+?)\s*[—–-]\s*k\s*=\s*(\d+)$/i);
     if (!match) continue;
-    const [, metric, k] = match;
+    const [, caption, k] = match;
+    const metric = caption === "Peak memory (MiB)" ? "Peak RSS (MiB)" : caption;
     if (!charts.some(chart => chart.panel.dataset.metric === metric)) continue;
     if (!byK.has(k)) byK.set(k, new Map());
-    byK.get(k).set(metric, table);
+    byK.get(k).set(metric, {...table, rows: table.rows.filter(row => row.values.some(canPlot))});
   }
   if (!byK.size) return;
   for (const k of byK.keys()) selector.add(new Option(k, k));
@@ -65,7 +67,7 @@
     const foreground = getComputedStyle(plot).color;
     canvas.setAttribute("aria-label", title + " by read count. Exact values are in the tables below.");
 
-    const values = rows.flatMap(row => row.values).filter(value => Number.isFinite(value) && value > 0);
+    const values = rows.flatMap(row => row.values).filter(canPlot);
     if (!values.length) {
       context.fillStyle = foreground;
       context.fillText("No successful measurements for this configuration.", 10, 22);
@@ -116,7 +118,7 @@
       let previous = null;
       const points = reads.map((count, position) => {
         const value = row.values[position];
-        return Number.isFinite(value) && value > 0 ? {x: x(count), y: y(value)} : null;
+        return canPlot(value) ? {x: x(count), y: y(value)} : null;
       });
       for (const point of points) {
         if (point) {
@@ -170,8 +172,7 @@
       marker.textContent = "● ";
       marker.style.color = seriesColors.get(row.name);
       marker.setAttribute("aria-hidden", "true");
-      const hasResults = row.values.some(value => Number.isFinite(value) && value > 0);
-      item.append(marker, row.name + (hasResults ? "" : " (no plotted results)"));
+      item.append(marker, row.name);
       return item;
     }));
   }
