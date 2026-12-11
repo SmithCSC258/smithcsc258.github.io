@@ -109,3 +109,20 @@ summary {
     }
   }
 }
+
+.benchmark-chart {
+  position: relative;
+}
+
+.benchmark-chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #252333;
+  color: #fff;
+  font-size: 0.875rem;
+  pointer-events: none;
+}

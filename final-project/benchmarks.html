@@ -13,15 +13,18 @@ permalink: /final-project/benchmarks/
   <h2 id="benchmark-plot-heading">Benchmark plots</h2>
   <label for="benchmark-k">k-mer length (k)</label>
   <select id="benchmark-k"></select>
-  <p>Both axes use a logarithmic scale. Failed and missing runs leave gaps.</p>
+  <p>Hover over a line or point to see its label. Both axes use a logarithmic scale. Failed and missing runs leave gaps.</p>
   {% assign metrics = "Wall time (seconds)|Peak memory (MiB)" | split: "|" %}
   {% for metric in metrics %}
   <div data-metric="{{ metric | escape }}">
     <h3>{{ metric }}</h3>
     <ul id="benchmark-legend-{{ forloop.index }}"></ul>
-    <canvas role="img" aria-describedby="benchmark-legend-{{ forloop.index }}" style="display:block;width:100%;height:320px">
-      The benchmark tables below contain the plotted values.
-    </canvas>
+    <div class="benchmark-chart">
+      <canvas role="img" aria-describedby="benchmark-legend-{{ forloop.index }}" style="display:block;width:100%;height:320px">
+        The benchmark tables below contain the plotted values.
+      </canvas>
+      <span class="benchmark-chart-tooltip" aria-hidden="true" hidden></span>
+    </div>
   </div>
   {% endfor %}
 </section>

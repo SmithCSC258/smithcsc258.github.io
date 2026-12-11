@@ -5,7 +5,10 @@
   const selector = document.getElementById("benchmark-k");
   const charts = Array.from(plot.querySelectorAll("[data-metric]"), panel => {
     const canvas = panel.querySelector("canvas");
-    return {panel, canvas, context: canvas.getContext("2d"), legend: panel.querySelector("ul")};
+    return {
+      panel, canvas, context: canvas.getContext("2d"), legend: panel.querySelector("ul"),
+      tooltip: panel.querySelector(".benchmark-chart-tooltip"), segments: []
+    };
   });
   if (charts.some(chart => !chart.context)) return;
 
@@ -38,7 +41,9 @@
   if (!byK.size) return;
   for (const k of byK.keys()) selector.add(new Option(k, k));
 
-  function draw({canvas, context}, {title, reads, rows}) {
+  function draw({canvas, context, segments, tooltip}, {title, reads, rows}) {
+    segments.length = 0;
+    tooltip.hidden = true;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (width < 100 || height < 100) return;
@@ -99,26 +104,54 @@
       context.strokeStyle = context.fillStyle = color;
       context.lineWidth = 2;
       context.beginPath();
-      let connected = false;
-      reads.forEach((count, position) => {
+      let previous = null;
+      const points = reads.map((count, position) => {
         const value = row.values[position];
-        if (!Number.isFinite(value) || value <= 0) {
-          connected = false;
-          return;
+        return Number.isFinite(value) && value > 0 ? {x: x(count), y: y(value)} : null;
+      });
+      for (const point of points) {
+        if (point) {
+          if (previous) context.lineTo(point.x, point.y);
+          else context.moveTo(point.x, point.y);
+          segments.push({name: row.name, start: previous ?? point, end: point});
         }
-        if (connected) context.lineTo(x(count), y(value));
-        else context.moveTo(x(count), y(value));
-        connected = true;
-      });
+        previous = point;
+      }
       context.stroke();
-      reads.forEach((count, position) => {
-        const value = row.values[position];
-        if (!Number.isFinite(value) || value <= 0) return;
+      for (const point of points) {
+        if (!point) continue;
         context.beginPath();
-        context.arc(x(count), y(value), 3.5, 0, 2 * Math.PI);
+        context.arc(point.x, point.y, 3.5, 0, 2 * Math.PI);
         context.fill();
-      });
+      }
     }
+  }
+
+  function showTooltip(event, {canvas, segments, tooltip}) {
+    const bounds = canvas.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    let nearestDistance = 8;
+    let names = new Set();
+    for (const {name, start, end} of segments) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const lengthSquared = dx * dx + dy * dy;
+      const projection = lengthSquared ? ((x - start.x) * dx + (y - start.y) * dy) / lengthSquared : 0;
+      const fraction = Math.max(0, Math.min(1, projection));
+      const distance = Math.hypot(x - start.x - fraction * dx, y - start.y - fraction * dy);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        names = new Set([name]);
+      } else if (distance === nearestDistance && names.size) {
+        names.add(name);
+      }
+    }
+    tooltip.hidden = !names.size;
+    if (tooltip.hidden) return;
+    tooltip.textContent = [...names].join(" / ");
+    tooltip.style.left = Math.max(0, Math.min(x + 10, bounds.width - tooltip.offsetWidth)) + "px";
+    tooltip.style.top = Math.max(0, y - tooltip.offsetHeight - 8) + "px";
   }
 
   function updateLegend(legend, rows) {
@@ -156,6 +189,10 @@
       if (table) draw(chart, table);
     }
   });
-  for (const chart of charts) observer.observe(chart.canvas);
+  for (const chart of charts) {
+    observer.observe(chart.canvas);
+    chart.canvas.addEventListener("pointermove", event => showTooltip(event, chart));
+    chart.canvas.addEventListener("pointerleave", () => { chart.tooltip.hidden = true; });
+  }
   update();
 })();
