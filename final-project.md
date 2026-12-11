@@ -41,6 +41,14 @@ Write a reflection on the strengths and limitations of your implementation. Addr
 | Biological validity | What assumptions does your implementation make about the biological sequences it processes? Are there characteristics of real sequencing data or biological sequences that your implementation does not currently account for? How might these limitations affect the interpretation of your results? |
 | Future work | If you had another two weeks to develop your implementation, what improvements would you prioritize, and why? |
 
+#### Extra credit
+
+Revisit your answer about Jellyfish in the performance question. How would your comparison change if you used a different k-mer counter, such as [KMC 2](https://academic.oup.com/bioinformatics/article/31/10/1569/177467)?
+
+- How does your implementation differ from KMC 2 (or the counter you chose) in its algorithms and data structures?
+- What patterns would you expect to see in runtime and memory use as the read count and k change? Explain how the design differences inform your predictions.
+- What features of the biological sequences or sequencing data would make one implementation more suitable than the other, and why?
+
 ## Optional supplementary reading
 
 - [FASTQ file format for sequencing reads](https://biocorecrg.github.io/PhD_course_genomics_format_2021/fastq.html)
