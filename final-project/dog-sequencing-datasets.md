@@ -1,9 +1,7 @@
 ---
 layout: page
+nav_exclude: true
 title: Dog sequencing datasets
-parent: Final Project
-grand_parent: Deliverables
-nav_order: 6
 permalink: /final-project/dog-sequencing-datasets/
 ---
 
