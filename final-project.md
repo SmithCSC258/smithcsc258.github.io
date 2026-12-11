@@ -28,6 +28,8 @@ Push your final, working implementation to your GitHub repository.
 - Attempt every specified combination of read count and k.
 - Results are collected automatically, so no separate submission is required.
 
+Successful completion of every benchmark is not required. In your reflection, explain any failures, resource limitations, or configurations your implementation cannot reasonably support. These outcomes help show where your implementation reaches its limits.
+
 ### 3. Reflection
 
 Write a reflection on the strengths and limitations of your implementation. Address all seven questions below.
@@ -62,12 +64,12 @@ Revisit your answer about Jellyfish in the performance question. How would your 
 
 ## Project schedule
 
-| Date | Central question | Deliverable |
+| Date | Class focus | Milestone |
 |:---|:---|:---|
-| **Wednesday, December 2** | How do we build a k-mer counter from tools we already know? | Pipeline design and initial prototype |
-| **Friday, December 4** | How can we make our implementations more efficient? | Benchmark results and improved prototype |
-| **Wednesday, December 9** | Can k-mer counts help us study genetic diversity in dogs? | Shared experimental design and assigned analyses |
-| **Friday, December 11** | What do our results tell us about village and breed dogs? | Group results and preliminary class-wide interpretation |
-| **Sunday, December 20 at midnight (end of day, Eastern Time)** | What did you learn about your implementation? | Final project deliverables |
+| **Wednesday, December 2** | Design a k-mer counting pipeline and identify code to reuse or build. | Pipeline design and initial prototype |
+| **Friday, December 4** | Benchmark prototypes and discuss MapReduce and Bloom filters. | Initial benchmark results and prototype improvements |
+| **Wednesday, December 9** | Set up repositories and virtual environments on Zuul and test the counters on a small input. | Initial Zuul benchmark runs |
+| **Friday, December 11** | Compare k-mer counting strategies, work on implementations, and discuss what makes Jellyfish efficient. | English Cocker Spaniel benchmarks on Zuul and continued implementation work |
+| **Sunday, December 20 at midnight (end of day, Eastern Time)** | Final project due | GitHub implementation, Zuul performance evaluation, and reflection |
 
 **Hard deadline:** Tuesday, December 22, at 3 p.m. Eastern Time.
