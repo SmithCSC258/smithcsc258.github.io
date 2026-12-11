@@ -69,7 +69,7 @@ Revisit your answer about Jellyfish in the performance question. How would your 
 | **Wednesday, December 2** | Design a k-mer counting pipeline and identify code to reuse or build. | Pipeline design and initial prototype |
 | **Friday, December 4** | Benchmark prototypes and discuss MapReduce and Bloom filters. | Initial benchmark results and prototype improvements |
 | **Wednesday, December 9** | Set up repositories and virtual environments on Zuul and test the counters on a small input. | Initial Zuul benchmark runs |
-| **Friday, December 11** | Compare k-mer counting strategies, work on implementations, and discuss what makes Jellyfish efficient. | English Cocker Spaniel benchmarks on Zuul and continued implementation work |
+| **Friday, December 11** | Refine your k-mer counter and discuss how its design and performance compare with Jellyfish. | English Cocker Spaniel benchmarks on Zuul and comparison with the Jellyfish reference results |
 | **Sunday, December 20 at midnight (end of day, Eastern Time)** | Final project due | GitHub implementation, Zuul performance evaluation, and reflection |
 
 **Hard deadline:** Tuesday, December 22, at 3 p.m. Eastern Time.

@@ -44,8 +44,8 @@ Wednesday, September 23 is Mountain Day; no class will meet. Topics have shifted
 |  | Tue 12/1 | **Midterm deadline** | [Peer review]({{ "/peer-reviewer/" | relative_url }}) due |
 | **23** | Wed 12/2 | **[Final Project: k-mer Counting Pipeline]({{ '/sessions/23/' | relative_url }})** | Pipeline design and initial prototype |
 | **24** | Fri 12/4 | **[Final Project: Efficiency and Benchmarking]({{ '/sessions/24/' | relative_url }})** | Benchmark results and improved prototype. |
-| **25** | Wed 12/9 | **[Final Project: Genetic Diversity in Dogs]({{ '/sessions/25/' | relative_url }})** | Shared experimental design and assigned analyses. |
-| **26** | Fri 12/11 | **[Final Project: Village and Breed Dog Results]({{ '/sessions/26/' | relative_url }})** | Group results and preliminary class-wide interpretation. |
+| **25** | Wed 12/9 | **[Final Project: Benchmarking on Zuul]({{ '/sessions/25/' | relative_url }})** | Set up your repository and virtual environment on Zuul and run initial benchmarks. |
+| **26** | Fri 12/11 | **[Final Project: Comparing k-mer Counters with Jellyfish]({{ '/sessions/26/' | relative_url }})** | Refine your implementation and compare benchmark results with a published k-mer counter. |
 |  | Tue 12/15, midnight ET (end of day) | **Midterm deadline** | [Final Wikipedia article and reflection]({{ '/midterm/' | relative_url }}) due |
-|  | Sun 12/20, midnight ET (end of day) | **Final project deadline** | [Final report]({{ '/final-project/' | relative_url }}) due |
-|  | Tue 12/22, 3 p.m. ET | **Final project hard deadline** | [Final report]({{ '/final-project/' | relative_url }}) |
+|  | Sun 12/20, midnight ET (end of day) | **Final project deadline** | [Final implementation, Zuul evaluation, and reflection]({{ '/final-project/#deliverables' | relative_url }}) due |
+|  | Tue 12/22, 3 p.m. ET | **Final project hard deadline** | [Final project deliverables]({{ '/final-project/#deliverables' | relative_url }}) |
