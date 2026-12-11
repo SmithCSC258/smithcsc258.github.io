@@ -34,8 +34,6 @@ Successful completion of every benchmark is not required. In your reflection, ex
 
 Write a reflection on the strengths and limitations of your implementation. Address all seven questions below.
 
-[Final Project assignment on Moodle](https://moodle.smith.edu/mod/assign/view.php?id=1534152)
-
 The English Cocker Spaniel benchmark uses subsets of the [SRR1784122 sequencing run](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRR1784122). The dataset available for your evaluation contains **114,952,953 sequencing reads**. For context, the full paired-end run totals **22,574,041,892 sequenced bases** (22.57 Gbp) across both mates and **18.42 GB** of compressed FASTQ files.
 
 | Topic | Reflection question |
@@ -47,6 +45,8 @@ The English Cocker Spaniel benchmark uses subsets of the [SRR1784122 sequencing 
 | Generalizability | In eukaryotic genomics, we often use substantially larger values of k (e.g., 18–31). If you had designed your implementation for larger values of k rather than k = 9, what would you have done differently? Explain your reasoning. |
 | Biological validity | What assumptions does your implementation make about the biological sequences it processes? Are there characteristics of real sequencing data or biological sequences that your implementation does not currently account for? How might these limitations affect the interpretation of your results? |
 | Future work | If you had another two weeks to develop your implementation, what improvements would you prioritize, and why? |
+
+[Final Project assignment on Moodle](https://moodle.smith.edu/mod/assign/view.php?id=1534152)
 
 #### Extra credit
 
