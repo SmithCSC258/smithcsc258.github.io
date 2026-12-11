@@ -12,7 +12,11 @@
   });
   if (charts.some(chart => !chart.context)) return;
 
-  const colors = ["#005ea2", "#a43a00", "#6f42a5", "#12705a"];
+  const colors = [
+    "#005ea2", "#a43a00", "#6f42a5", "#12705a",
+    "#b32152", "#6f6100", "#007c91", "#783c20",
+    "#4b7621", "#ad4d84", "#34459b", "#272733"
+  ];
   const formatter = new Intl.NumberFormat("en", {notation: "compact"});
   const number = text => Number(text.replace(/,/g, "").trim());
 
@@ -40,6 +44,11 @@
   }
   if (!byK.size) return;
   for (const k of byK.keys()) selector.add(new Option(k, k));
+
+  const names = new Set(tables.flatMap(table => table.rows.map(row => row.name)));
+  const seriesColors = new Map(Array.from(names, (name, index) => [
+    name, colors[index % colors.length]
+  ]));
 
   function draw({canvas, context, segments, tooltip}, {title, reads, rows}) {
     segments.length = 0;
@@ -99,8 +108,8 @@
     });
     context.fillText("Number of reads", (left + right) / 2, bottom + 34);
 
-    for (const [index, row] of rows.entries()) {
-      const color = colors[index % colors.length];
+    for (const row of rows) {
+      const color = seriesColors.get(row.name);
       context.strokeStyle = context.fillStyle = color;
       context.lineWidth = 2;
       context.beginPath();
@@ -155,11 +164,11 @@
   }
 
   function updateLegend(legend, rows) {
-    legend.replaceChildren(...rows.map((row, index) => {
+    legend.replaceChildren(...rows.map(row => {
       const item = document.createElement("li");
       const marker = document.createElement("span");
       marker.textContent = "● ";
-      marker.style.color = colors[index % colors.length];
+      marker.style.color = seriesColors.get(row.name);
       marker.setAttribute("aria-hidden", "true");
       const hasResults = row.values.some(value => Number.isFinite(value) && value > 0);
       item.append(marker, row.name + (hasResults ? "" : " (no plotted results)"));
