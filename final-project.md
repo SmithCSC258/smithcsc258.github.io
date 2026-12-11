@@ -30,12 +30,15 @@ Push your final, working implementation to your GitHub repository.
 
 ### 3. Reflection
 
-Write a reflection on the strengths and limitations of your implementation. Address all six questions below.
+Write a reflection on the strengths and limitations of your implementation. Address all seven questions below.
+
+The English Cocker Spaniel benchmark uses subsets of the full [SRR1784122 sequencing run](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRR1784122). The full run contains **114,952,953 read pairs** (**229,905,906 individual reads** across both mates) and **22,574,041,892 sequenced bases** (22.57 Gbp). Its compressed FASTQ files total **18.42 GB** in the [course dataset manifest]({{ '/final-project/dog-sequencing-datasets/' | relative_url }}).
 
 | Topic | Reflection question |
 |:---|:---|
 | Algorithm design | Describe your final approach to k-mer counting. What algorithms and data structures did you select, and why? |
 | Optimization | What optimizations did you explore throughout this project? Which were successful, which were unsuccessful, and why do you think you obtained these results? |
+| Full-dataset extrapolation | Use your Zuul benchmark results to estimate the wall-clock time and peak memory your implementation would need to process the full SRR1784122 run, including both mates. State the k you are estimating for, show how you arrived at both estimates, and explain where your extrapolation might break down. |
 | Performance | How did your implementation's runtime and memory usage scale with input size and k? How did its performance compare with other implementations in the class and with Jellyfish? What factors might explain these differences? |
 | Generalizability | In eukaryotic genomics, we often use substantially larger values of k (e.g., 18–31). If you had designed your implementation for larger values of k rather than k = 9, what would you have done differently? Explain your reasoning. |
 | Biological validity | What assumptions does your implementation make about the biological sequences it processes? Are there characteristics of real sequencing data or biological sequences that your implementation does not currently account for? How might these limitations affect the interpretation of your results? |
